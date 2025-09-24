@@ -1,0 +1,176 @@
+body, html {
+  margin: 0; 
+  padding: 0; 
+  height: 100%; 
+  font-family: Arial, sans-serif;
+  background-color: #266170; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: flex-start;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 40px;
+  font-size: 2.2rem;
+  color: #000;
+  user-select: none;
+  text-align: center;
+}
+
+#game {
+  margin-top: 20px;
+  width: 90vw;
+  max-width: 1000px;
+  min-height: 600px;
+  background: linear-gradient(145deg, #7187c5, #8cca83);
+  border: 3px solid black;
+  border-radius: 20px;
+  padding: 25px;
+  box-sizing: border-box;
+  position: relative;
+  user-select: none;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+}
+
+.centered-text {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #000;
+  text-shadow: 1px 1px 2px #b7ecb7;
+  user-select: none;
+}
+
+button {
+  background-color: #ff0000;
+  color: black;
+  font-weight: bold;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin: 10px auto;
+  display: block;
+  user-select: none;
+  box-shadow: 1px 1px 1px 1px rgba(59, 8, 8, 0.9);
+}
+
+button:hover {
+  background-color: #a70c0c;
+  transform: scale(1.01);
+}
+
+button:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 5px rgba(204,0,0,0.7);
+}
+
+.hidden { display: none; }
+
+/* === Color boxes container === */
+#color-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* always 3 per row */
+  gap: 30px;
+  justify-content: center;  /* center grid itself */
+  align-items: center;      /* vertical alignment */
+  margin: 30px auto 0 auto;
+  max-width: 530px;         /* same as before */
+  margin-top: 70px;
+}
+
+.color-box {
+  width: 150px;             /* default laptop size */
+  height: 150px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px #333;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+/* === Responsive Adjustments === */
+@media (max-width: 600px) {
+  #color-boxes {
+    gap: 10px;
+    max-width: 100%;
+    grid-template-columns: repeat(3, auto); /* keep 3 per row but shrink */
+  }
+  .color-box {
+    width: 90px;   /* shrink on small screens */
+    height: 90px;
+  }
+}
+
+.color-box:hover {
+  filter: brightness(70%);
+  box-shadow: 0 0 15px #000000aa;
+}
+
+.color-box.selected {
+  border: 3px solid black;
+  box-shadow: 0 0 20px #000;
+  transform: scale(0.92);
+  transition: all 0.25s ease;
+}
+
+/* === Level buttons container === */
+#levels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  margin: 40px 0;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 165px;
+}
+
+#levels button {
+  flex: 1;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 1px 1px 1px 1px rgba(59, 8, 8, 0.9);
+}
+
+#result-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 165px;
+  flex-wrap: wrap;
+}
+
+#main-color-box {
+  width: 150px;
+  height: 150px;
+  border-radius: 30px;
+  margin: auto;
+  box-shadow: 0 0 3px #000000aa;
+  margin-top: 120px;
+}
+
+#start-btn { margin-top: 165px; }
+
+/* === Responsive Adjustments === */
+@media (max-width: 600px) {
+  #color-boxes {
+    max-width: 100%;   /* let it use full screen */
+    gap: 10px;
+  }
+  .color-box {
+    max-width: 100px;  /* shrink boxes so 3 fit per row */
+  }
+  h1 { font-size: 1.6rem; }
+  .centered-text { font-size: 1rem; }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Color Memorizing Game</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Welcome to the color memorizing game!</h1>
+
+<div id="game">
+  <!-- Start Page -->
+  <div id="start-page">
+    <p class="centered-text">
+      In this game, memorize the colors shown one by one, then select them in the correct sequence.
+    </p>
+    <button id="start-btn">Start Now!</button>
+  </div>
+
+  <!-- Level Selection Page -->
+  <div id="level-page" class="hidden">
+    <h2 class="centered-text">Select Level</h2>
+    <div id="levels">
+      <button data-interval="2500">Easy</button>
+      <button data-interval="650">Medium</button>
+      <button data-interval="400">Hard</button>
+    </div>
+  </div>
+
+  <!-- Sequence Display Page -->
+  <div id="random-page" class="hidden">
+    <p class="centered-text">Memorize the colors</p>
+    <div id="main-color-box" style="background-color:#adebad;"></div>
+  </div>
+
+  <!-- User Selection Page -->
+  <div id="sequence-page" class="hidden">
+    <p class="centered-text">Select the colors in the correct sequence</p>
+    <div id="color-boxes"></div>
+  </div>
+
+  <!-- Result Page -->
+  <div id="result-page" class="hidden" style="text-align:center;">
+    <h2 id="result-text"></h2>
+    <div id="result-buttons">
+      <button id="try-again-btn">Try Again</button>
+      <button id="levels-btn">Levels</button>
+    </div>
+  </div>
+</div>
+ <script src="script.js"></script>
+  </body>
+</html>
